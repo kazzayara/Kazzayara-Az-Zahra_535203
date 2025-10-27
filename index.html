@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<!--Berisi informasi dan pengaturan awal halaman web, sebelum tampil di browser.-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Persentase Penduduk Miskin 2025</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!--mengatur tampilan tiap bagian-->
+  <style>
+    body {
+      background-color: #ecf0f1;
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #B0C4DE;
+      color: #2c3e50;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header img {
+      width: 120px;
+    }
+
+    h1 {
+      margin: 10px 0;
+    }
+
+    h2 {
+      color: #2c3e50;
+      font-size: 14px;
+      font-weight: normal;
+      margin-top: -5px;
+    }
+
+    hr {
+      width: 80%;
+      border: 0;
+      height: 1px;
+      background-color: #bdc4bd;
+      margin: 20px auto;
+    }
+
+    section {
+      width: 90%;
+      margin: auto;
+      text-align: center;
+    }
+
+    /* Grafik batang */
+    #grafikKemiskinan {
+      background-color: #fbfdfd;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      padding: 10px;
+      margin-bottom: 40px;
+    }
+
+    /* Tabel */
+    table {
+      width: 70%;
+      margin: 0 auto 50px auto;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+      font-family: "Times New Roman", serif;
+    }
+
+    th {
+      background-color: #B0C4DE;
+      color: #2c3e50;
+      font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f6f7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #7f8c8d;
+      font-size: 13px;
+      background-color: #dfe6e9;
+    }
+  </style>
+</head>
+
+<body>
+<!--Menampilkan bagian atas halaman-->
+  <header>
+    <img src="logo-bps-vector-3.png" alt="Logo BPS">
+    <h1>DATA PERSENTASE PENDUDUK MISKIN TIAP PROVINSI DI INDONESIA TAHUN 2025</h1>
+    <h2>Dibuat oleh: Kazzayara Az Zahra Miftah Putri</h2>
+  </header>
+
+  <hr>
+
+  <section>
+    <h3 style="text-align:left; margin: 20px 0;">Grafik Persentase Penduduk Miskin per Provinsi Tahun 2025</h3>
+    <canvas id="grafikKemiskinan" width="1200" height="500"></canvas>
+
+    <h3 style="text-align:left; margin: 20px 0;">Tabel Persentase Penduduk Miskin per Provinsi Tahun 2025</h3>
+
+<!--Menampilkan tabel persentase penduduk miskin-->    
+
+    <table>
+      <thead>
+        <tr>
+          <th>Provinsi</th>
+          <th>Persentase Penduduk Miskin (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+         <tr><td>ACEH</td><td>12,33</td></tr>
+    <tr><td>SUMATERA UTARA</td><td>7,36</td></tr>
+    <tr><td>SUMATERA BARAT</td><td>5,35</td></tr>
+    <tr><td>RIAU</td><td>6,16</td></tr>
+    <tr><td>JAMBI</td><td>7,19</td></tr>
+    <tr><td>SUMATERA SELATAN</td><td>10,15</td></tr>
+    <tr><td>BENGKULU</td><td>12,08</td></tr>
+    <tr><td>LAMPUNG</td><td>10,00</td></tr>
+    <tr><td>KEP. BANGKA BELITUNG</td><td>5,00</td></tr>
+    <tr><td>KEP. RIAU</td><td>4,44</td></tr>
+    <tr><td>DKI JAKARTA</td><td>4,28</td></tr>
+    <tr><td>JAWA BARAT</td><td>7,02</td></tr>
+    <tr><td>JAWA TENGAH</td><td>9,48</td></tr>
+    <tr><td>DI YOGYAKARTA</td><td>10,23</td></tr>
+    <tr><td>JAWA TIMUR</td><td>9,50</td></tr>
+    <tr><td>BANTEN</td><td>5,63</td></tr>
+    <tr><td>BALI</td><td>3,72</td></tr>
+    <tr><td>NUSA TENGGARA BARAT</td><td>11,78</td></tr>
+    <tr><td>NUSA TENGGARA TIMUR</td><td>18,60</td></tr>
+    <tr><td>KALIMANTAN BARAT</td><td>6,16</td></tr>
+    <tr><td>KALIMANTAN TENGAH</td><td>5,19</td></tr>
+    <tr><td>KALIMANTAN SELATAN</td><td>3,84</td></tr>
+    <tr><td>KALIMANTAN TIMUR</td><td>5,17</td></tr>
+    <tr><td>KALIMANTAN UTARA</td><td>5,54</td></tr>
+    <tr><td>SULAWESI UTARA</td><td>6,71</td></tr>
+    <tr><td>SULAWESI TENGAH</td><td>10,92</td></tr>
+    <tr><td>SULAWESI SELATAN</td><td>7,60</td></tr>
+    <tr><td>SULAWESI TENGGARA</td><td>10,54</td></tr>
+    <tr><td>GORONTALO</td><td>13,24</td></tr>
+    <tr><td>SULAWESI BARAT</td><td>10,41</td></tr>
+    <tr><td>MALUKU</td><td>15,38</td></tr>
+    <tr><td>MALUKU UTARA</td><td>5,81</td></tr>
+    <tr><td>PAPUA BARAT</td><td>20,66</td></tr>
+    <tr><td>PAPUA BARAT DAYA</td><td>17,95</td></tr>
+    <tr><td>PAPUA</td><td>19,16</td></tr>
+    <tr><td>PAPUA SELATAN</td><td>19,71</td></tr>
+    <tr><td>PAPUA TENGAH</td><td>28,90</td></tr>
+    <tr><td>PAPUA PEGUNUNGAN</td><td>30,03</td></tr>
+
+      </tbody>
+    </table>
+  </section>
+
+<!--Menampilkan bagian bawah halaman-->
+
+  <footer>
+    © 2025 - Visualisasi Data Kemiskinan Provinsi Indonesia
+  </footer>
+
+<!-- Grafik Persentase Penduduk Miskin -->
+<canvas id="grafikKemiskinan" width="1200" height="500" style="margin-top: 40px;"></canvas>
+
+<!--Mengatur cara Chart.js menampilkan grafik batang-->
+<script>
+  const ctx = document.getElementById('grafikKemiskinan').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [
+        'ACEH', 'SUMATERA UTARA', 'SUMATERA BARAT', 'RIAU', 'JAMBI', 'SUMATERA SELATAN',
+        'BENGKULU', 'LAMPUNG', 'KEP. BANGKA BELITUNG', 'KEP. RIAU', 'DKI JAKARTA',
+        'JAWA BARAT', 'JAWA TENGAH', 'DI YOGYAKARTA', 'JAWA TIMUR', 'BANTEN', 'BALI',
+        'NUSA TENGGARA BARAT', 'NUSA TENGGARA TIMUR', 'KALIMANTAN BARAT', 'KALIMANTAN TENGAH',
+        'KALIMANTAN SELATAN', 'KALIMANTAN TIMUR', 'KALIMANTAN UTARA', 'SULAWESI UTARA',
+        'SULAWESI TENGAH', 'SULAWESI SELATAN', 'SULAWESI TENGGARA', 'GORONTALO', 'SULAWESI BARAT',
+        'MALUKU', 'MALUKU UTARA', 'PAPUA BARAT', 'PAPUA BARAT DAYA', 'PAPUA', 'PAPUA SELATAN',
+        'PAPUA TENGAH', 'PAPUA PEGUNUNGAN'
+         ],
+      datasets: [{
+        label: 'Persentase Penduduk Miskin (%)',
+        data: [
+          12.33, 7.36, 5.35, 6.16, 7.19, 10.15, 12.08, 10.00, 5.00, 4.44,
+          4.28, 7.02, 9.48, 10.23, 9.50, 5.63, 3.72, 11.78, 18.60, 6.16,
+          5.19, 3.84, 5.17, 5.54, 6.71, 10.92, 7.60, 10.54, 13.24, 10.41,
+          15.38, 5.81, 20.66, 17.95, 19.16, 19.71, 28.90, 30.03
+        ],
+        backgroundColor: '#4A90E2',
+        borderColor: '#2c3e50',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: true, position: 'top' },
+      },
+      scales: {
+        x: {
+          ticks: { font: { size: 10 }, autoSkip: false },
+          title: { display: true, text: 'Provinsi' }
+          },
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: 'Persentase (%)' }
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>
